@@ -26,9 +26,10 @@ wc -l "$RAW_DIR"/*.csv
 sha256sum "$RAW_DIR"/*.csv
 
 # Depot sur S3 (zone raw), avec la tracabilite en metadonnees de l'objet.
-# Valeurs sans ':' ni '/' : SeaweedFS (S3 d'Onyxia) rejette sinon la signature (SignatureDoesNotMatch).
+# Cles de metadonnees sans '_' : le proxy devant SeaweedFS (S3 d'Onyxia) supprime les en-tetes
+# HTTP contenant un '_', ce qui casse la signature (erreur SignatureDoesNotMatch).
 for f in $FILES; do
   aws s3 cp "$RAW_DIR/$f" "s3://$BUCKET/project/raw/$f" \
-    --metadata "source=martj42-international_results,commit=$DATA_REF,license=CC0-1.0,download_date=$(date +%F)"
+    --metadata "source=martj42-international_results,commit=$DATA_REF,license=CC0-1.0,downloaded=$(date +%F)"
 done
 aws s3 ls "s3://$BUCKET/project/raw/"
