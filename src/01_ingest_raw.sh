@@ -27,7 +27,7 @@ sha256sum "$RAW_DIR"/*.csv
 
 # Depot sur S3 (zone raw), avec la tracabilite en metadonnees de l'objet
 for f in $FILES; do
-  aws s3 --profile default cp "$RAW_DIR/$f" "s3://$BUCKET/project/raw/$f" \
+  aws s3 cp "$RAW_DIR/$f" "s3://$BUCKET/project/raw/$f" \
     --metadata "source=$SOURCE_REPO,commit=$DATA_REF,license=CC0-1.0,download_date=$(date +%F)"
 done
-aws s3 --profile default ls "s3://$BUCKET/project/raw/"
+aws s3 ls "s3://$BUCKET/project/raw/"
