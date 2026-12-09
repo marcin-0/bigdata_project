@@ -28,6 +28,11 @@ builder = (
     .master("local[*]")
     .config("spark.sql.shuffle.partitions", "8")
     .config("spark.ui.showConsoleProgress", "false")
+    # Le pod vscode-pyspark est limite a 2000Mi (VS Code + JVM + Python) : un premier essai avec
+    # la memoire par defaut a ete tue par Kubernetes (OOMKilled, exit 137). 3,8 Mo de donnees
+    # tiennent largement dans 512 Mo de heap ; l'interface web Spark est coupee pour economiser.
+    .config("spark.driver.memory", "512m")
+    .config("spark.ui.enabled", "false")
 )
 if ROOT.startswith("s3a://"):
     # Acces au stockage S3 d'Onyxia (identifiants temporaires STS)
