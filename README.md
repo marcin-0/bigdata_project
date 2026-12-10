@@ -51,3 +51,7 @@ bash src/04_benchmark.sh                  # 4. mesures Spark vs DuckDB et CSV vs
 - `ExpiredToken` / `403` : les identifiants Onyxia ont expiré, redémarrer le service puis relancer.
 - Pod tué (`OOMKilled`, exit 137) : la mémoire Spark est déjà limitée à 512m ; fermer les autres services Onyxia.
 - Captures d'exécution : dossier `evidence/` (01 à 06). Pas de manifeste Kubernetes : voir `k8s/README.md`.
+
+## Résultat principal
+
+Depuis 1950, l'équipe qui reçoit gagne 50,70 % de ses matchs et en perd 26,06 % (33 969 matchs), contre 43,57 % / 33,55 % sur terrain neutre (12 788 matchs). L'avantage du terrain existe et reste stable (entre 49,2 % et 52,2 % de victoires par décennie). Vérification DuckDB : 30 lignes sur 30 identiques au résultat Spark. Détails dans le rapport (`rapport.pdf`).
