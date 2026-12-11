@@ -1,0 +1,8 @@
+# Donnees et sorties locales (les donnees sont sur S3, pas dans Git)
+data/
+logs/
+*.duckdb
+spark-warehouse/
+metastore_db/
+derby.log
+__pycache__/
